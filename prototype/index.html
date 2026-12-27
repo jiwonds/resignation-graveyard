@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴사자 묘지</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="회사를 떠난 동료를 귀여운 할로윈 묘비로 기억하는 공동 묘지 페이지예요. 회사별로 묘지를 만들고, 동료가 함께 묘비를 세우고 꽃과 촛불을 놓을 수 있어요. 내가 퇴사하면 내 묘비를 마지막으로 세우고 묘지가 영업 종료돼요. 밤하늘, 달, 호박등이 있는 보라색 묘지 분위기예요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, playful and light, a cute Halloween night
+   IDEA a small village graveyard at night: iron gates per company, rounded stones per colleague
+   PICTURE the graveyard itself, stones on a purple field under a moon, my empty plot at the end
+   COLOUR night violet ground, lavender stones, pumpkin orange accent, candle yellow
+   TYPE Jua display + Gowun Dodum text
+   LAYOUT laptop: scene band, then stones in a wrapping grid; phone: same, 2 stones per row */
+:root{color-scheme:dark;--sky1:#170f30;--sky2:#3b2569;--bg:#1d1438;--field:#2b1f52;--field2:#241944;--stone:#ddd5f0;--stone2:#a99dce;--ink:#f4f0ff;--mute:#bcb1e3;--dark:#2a2045;--pump:#ff8a3d;--pump2:#e2621a;--candle:#ffd166;--line:#4a3a7e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;min-height:100vh;word-break:keep-all}
+h1,h2,h3,.jua{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;padding:0 18px;color:var(--dark);background:var(--stone)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--candle);outline-offset:2px}
+.pri{background:var(--pump);color:#2a1206;font-family:Jua,sans-serif;font-size:17px}
+.pri:hover{background:#ff9d5c}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ghost:hover{border-color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.scene{position:relative;height:clamp(190px,30vw,300px);background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .head{position:absolute;left:0;right:0;bottom:clamp(30px,5vw,56px);z-index:2}
+.scene h1{font-size:clamp(34px,6vw,58px);text-shadow:0 3px 0 #120a26}
+.scene p{margin:6px 0 0;color:var(--mute);max-width:36em}
+.topnav{position:absolute;top:14px;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.topnav button{min-height:40px;background:#ffffff1a;color:var(--ink);backdrop-filter:blur(4px)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:14px;background:#ffffff18;color:var(--ink);white-space:nowrap}
+.chip.open{background:#ffd16626;color:var(--candle)}
+.chip.closed{background:#ff8a3d2e;color:#ffb27f}
+.note{font-size:14px;color:var(--mute);padding:10px 0}
+.note.warn{color:var(--candle)}
+/* home */
+.gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px;padding:28px 0 48px}
+.gate{position:relative;text-align:left;background:linear-gradient(#33255f,#271c4b);color:var(--ink);border-radius:120px 120px 18px 18px;padding:64px 22px 20px;min-height:230px;border:2px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;transition:transform .2s}
+.gate:hover{transform:translateY(-3px);border-color:var(--mute)}
+.gate .bars{position:absolute;inset:14px 22px auto;height:70px;opacity:.5}
+.gate h3{font-size:26px}
+.gate .meta{color:var(--mute);font-size:14px}
+.gate.new{border-style:dashed;background:transparent;align-items:center;justify-content:center;text-align:center;color:var(--mute)}
+.gate.new .plus{font-family:Jua;font-size:44px;color:var(--pump);line-height:1}
+.empty{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:32px 0 48px}
+.empty h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.empty ol{padding-left:1.2em;color:var(--mute);margin:12px 0 20px}
+.sample{font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+/* yard */
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;padding:18px 0 4px}
+.stat b{display:block;font-family:Jua;font-size:28px;font-weight:400;color:var(--candle);line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 0}
+.yard{background:radial-gradient(120% 60% at 50% 0%,var(--field),var(--field2));border-radius:28px 28px 0 0;padding:34px clamp(14px,3vw,34px) 60px;margin-bottom:0;position:relative}
+.yard::before{content:"";position:absolute;left:0;right:0;top:-14px;height:26px;background:repeating-linear-gradient(90deg,transparent 0 16px,#4a3a7e 16px 22px);mask:linear-gradient(#000 0 0);border-radius:6px;opacity:.7}
+.stones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:34px 18px;align-items:end}
+.plot{position:relative;display:flex;flex-direction:column;align-items:center}
+.stone{position:relative;width:100%;max-width:190px;aspect-ratio:4/5;background:linear-gradient(100deg,var(--stone) 70%,var(--stone2));color:var(--dark);border:0;padding:22px 12px 14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;box-shadow:inset -10px -8px 0 #00000014,0 10px 0 -2px #160f2e;transition:transform .2s}
+.stone:hover{transform:translateY(-4px) rotate(0deg)!important}
+.s0{border-radius:50% 50% 10px 10px/38% 38% 10px 10px}
+.s1{border-radius:22px 22px 10px 10px}
+.s2{border-radius:50% 50% 10px 10px/60% 60% 10px 10px;aspect-ratio:3/4}
+.s3{border-radius:46% 46% 10px 10px/24% 24% 10px 10px}
+.stone .rip{font-family:Jua;font-size:13px;color:#7a6ca6;letter-spacing:.08em}
+.stone .nm{font-family:Jua;font-size:clamp(19px,2.4vw,24px);line-height:1.1;margin:6px 0 4px;overflow-wrap:anywhere}
+.stone .rl{font-size:13px;color:#5b4d86}
+.stone .pd{font-size:13px;color:#5b4d86;margin-top:auto;white-space:nowrap}
+.mound{width:112%;height:20px;margin-top:-8px;background:radial-gradient(50% 100% at 50% 100%,#3d2d6e,#3d2d6e 70%,transparent 71%);position:relative;z-index:0}
+.offer{display:flex;gap:10px;font-size:13px;color:var(--mute);margin-top:4px;min-height:20px}
+.offer span{display:inline-flex;align-items:center;gap:3px}
+.ghosty{position:absolute;right:-8px;top:-18px;width:44px;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.mine .stone{background:linear-gradient(100deg,#ffd9b8 70%,#f2a873);box-shadow:inset -10px -8px 0 #00000014,0 0 0 3px var(--pump),0 10px 0 -2px #160f2e}
+.mine .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--pump);color:#2a1206;font-family:Jua;font-size:13px;padding:2px 10px;border-radius:99px;white-space:nowrap;z-index:2}
+.lot{width:100%;max-width:190px;aspect-ratio:4/5;border:2px dashed #7a6ca6;border-radius:50% 50% 10px 10px/38% 38% 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;color:var(--mute);font-size:14px}
+.lot .sign{font-family:Jua;color:var(--candle);font-size:17px;line-height:1.25}
+.lot button{min-height:40px;padding:0 14px;font-size:15px}
+.add{background:transparent;color:var(--mute);border:2px dashed var(--line)}
+.add .plus{font-family:Jua;font-size:40px;color:var(--pump);line-height:1}
+/* modal */
+.ov{position:fixed;inset:0;background:#0b0618cc;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.on{display:flex}
+.card{background:#2a1f4f;border:1.5px solid var(--line);border-radius:24px;padding:24px;width:min(100%,460px);max-height:calc(100% - 16px);overflow:auto}
+.card h2{font-size:28px;margin-bottom:6px}
+.card p.sub{margin:0 0 16px;color:var(--mute);font-size:15px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#1d1540;color:var(--ink);color-scheme:dark}
+textarea{resize:vertical;min-height:70px}
+.shapes{display:flex;gap:8px}
+.shapes label{flex:1;display:flex;justify-content:center;padding:8px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer}
+.shapes input{position:absolute;opacity:0;width:1px}
+.shapes label:has(input:checked){border-color:var(--pump);background:#ff8a3d1f}
+.shapes i{display:block;width:30px;height:38px;background:var(--stone)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:8px}
+.row .sp{margin-right:auto}
+.err{color:#ffb27f;font-size:14px;min-height:1em}
+.detail .stone{max-width:180px;margin:0 auto;cursor:default;transform:none!important}
+.ep{font-family:Jua;font-size:20px;text-align:center;margin:18px 0 6px;line-height:1.35;overflow-wrap:anywhere}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;margin:14px 0}
+.dl dt{color:var(--mute)}
+.dl dd{margin:0}
+.gifts{display:flex;gap:10px;justify-content:center;margin:8px 0}
+.gifts button{background:#ffffff14;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.gifts button.on{background:#ffd16633;color:var(--candle)}
+.end{text-align:center;width:min(100%,520px)}
+.end svg{width:100%;max-width:340px;height:auto}
+.end h2{font-size:clamp(30px,5vw,42px);color:var(--pump)}
+.end .dl{max-width:320px;margin:16px auto;text-align:left}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--candle);color:#2a1206;padding:10px 18px;border-radius:99px;font-family:Jua;z-index:30;display:none}
+.help{color:var(--mute);font-size:14px;padding:18px 0 40px;max-width:60em}
+@media(max-width:600px){.empty{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.stones{gap:28px 12px}.stone{padding:18px 8px 12px}.stat b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.ghosty{animation:none}.gate,.stone{transition:none}.gate-l,.gate-r{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="scene"><div class="wrap head"><h1>퇴사자 묘지</h1><p>묘지를 불러오는 중이에요.</p></div></div></div>
+<div class="ov" id="ov"><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ym=s=>s?String(s).slice(0,7).replace('-','.'):'';
+const ymd=s=>s?String(s).replace(/-/g,'.'):'';
+const months=(a,b)=>{if(!a||!b)return null;const[y1,m1]=a.split('-').map(Number),[y2,m2]=b.split('-').map(Number);return (y2-y1)*12+(m2-m1)};
+const dur=m=>m==null||m<0?'':(m>=12?Math.floor(m/12)+'년 ':'')+(m%12||m<12?m%12+'개월':'').trim();
+const EPI=['연봉 올려 더 넓은 세상으로','슬랙 상태: 영원히 자리 비움','마지막 커밋은 인수인계 문서','점심 메뉴 고민은 이제 다른 회사에서','퇴근 버튼을 영원히 누르다','회고는 다음 생에','법카 영수증은 다 내고 갔다','우리 곁을 떠나 더 나은 복지로','여기 잠들다. 아니, 이직하다.'];
+const icoF='<svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><g fill="#ff9ec7"><circle cx="10" cy="5" r="4"/><circle cx="15" cy="10" r="4"/><circle cx="10" cy="15" r="4"/><circle cx="5" cy="10" r="4"/></g><circle cx="10" cy="10" r="3" fill="#ffd166"/></svg>';
+const icoC='<svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C8 3 8.5 5 6 6.5 3.5 5 4 3 6 0z" fill="#ffd166"/><rect x="2.5" y="7" width="7" height="9" rx="1.5" fill="#f4f0ff"/></svg>';
+const ghost='<svg class="ghosty" viewBox="0 0 44 50" aria-hidden="true"><path d="M4 24a18 18 0 0 1 36 0v22l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="#f4f0ff"/><circle cx="16" cy="22" r="3" fill="#2a2045"/><circle cx="28" cy="22" r="3" fill="#2a2045"/><ellipse cx="22" cy="31" rx="3" ry="2" fill="#2a2045"/></svg>';
+const pumpkin=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="22" ry="17" fill="#ff8a3d"/><ellipse cx="-9" cy="0" rx="9" ry="16" fill="#e2621a" opacity=".55"/><ellipse cx="9" cy="0" rx="9" ry="16" fill="#e2621a" opacity=".55"/><rect x="-2" y="-23" width="4" height="8" rx="2" fill="#6b8f3a"/><path d="M-10-3l4-5 4 5zM2-3l4-5 4 5zM-11 5q11 9 22 0l-4 2-3-2-4 3-4-3-3 2z" fill="#ffd166"/></g>`;
+
+/* scene svg: moon, stars, hills, small stones, pumpkins */
+function scene(){
+  let s=12345,r=()=>(s=s*16807%2147483647)/2147483647,st='';
+  for(let i=0;i<46;i++)st+=`<circle cx="${(r()*1000).toFixed(0)}" cy="${(r()*170).toFixed(0)}" r="${(r()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
+  let tomb='';for(let i=0;i<9;i++){const x=40+i*118+r()*30,h=26+r()*18;tomb+=`<rect x="${x}" y="${262-h}" width="${h*.75}" height="${h}" rx="${h*.36}" fill="#4b3a84"/>`}
+  return `<svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${st}
+  <circle cx="830" cy="88" r="46" fill="#fff4d6"/><circle cx="812" cy="76" r="8" fill="#f0e2b8"/><circle cx="846" cy="104" r="6" fill="#f0e2b8"/><circle cx="830" cy="88" r="70" fill="#fff4d6" opacity=".08"/>
+  <path d="M700 60q10-8 20 0q10-8 20 0q-10 2-20 10q-10-8-20-10z" fill="#120a26"/>
+  <path d="M0 230Q180 170 380 215T760 200T1000 210V300H0z" fill="#2c1f55"/>
+  ${tomb}
+  <path d="M0 262Q250 236 520 258T1000 250V300H0z" fill="#1d1438"/>
+  ${pumpkin(120,262,1.1)}${pumpkin(905,258,.85)}</svg>`;
+}
+
+/* data layer: claude db, or a local stand-in */
+function localDB(){
+  const K='taesa-local',L={};let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+  const fire=c=>(L[c]||[]).forEach(f=>f(snap(c)));
+  const snap=c=>{const docs=Object.keys(S).filter(p=>p.slice(0,p.lastIndexOf('/'))===c).sort().map(p=>({id:p.split('/').pop(),exists:true,data:()=>S[p],metadata:{fromCache:false}}));return{docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}}};
+  const doc=p=>{const c=p.slice(0,p.lastIndexOf('/'));return{id:p.split('/').pop(),path:p,
+    get:async()=>({exists:!!S[p],data:()=>S[p]}),
+    set:async d=>{S[p]=JSON.parse(JSON.stringify(d));save();fire(c)},
+    update:async d=>{S[p]={...S[p],...d};save();fire(c)},
+    delete:async()=>{delete S[p];save();fire(c)}}};
+  return{doc,collection:c=>({doc:id=>doc(c+'/'+(id||rid('x'))),onSnapshot:f=>{(L[c]=L[c]||[]).push(f);setTimeout(()=>f(snap(c)));return()=>{L[c]=L[c].filter(x=>x!==f)}}})};
+}
+const st={db:null,local:false,uid:null,canWrite:true,canEdit:false,yards:null,yardErr:'',slow:false,cid:null,graves:[],offers:[],unsub:[]};
+
+async function boot(){
+  let db=null,user=null;
+  if(window.claude?.use){try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}}
+  if(!db){st.db=localDB();st.local=true;st.uid='me'}
+  else{st.db=db;if(user){st.uid=await user.id();const w=await user.can('data.write');st.canWrite=w!==false;st.canEdit=!!(await user.canEdit())}}
+  if(!st.uid)st.uid='anon';
+  const t=setTimeout(()=>{st.slow=true;render()},10000);
+  st.db.collection('cemeteries').onSnapshot(s=>{clearTimeout(t);st.slow=false;st.yards=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));render()},e=>{clearTimeout(t);st.yardErr='묘지 목록을 불러오지 못했어요.';st.yards=st.yards||[];render()});
+  window.addEventListener('hashchange',route);route();
+}
+function route(){
+  const m=location.hash.match(/^#c-([a-z0-9]+)$/);const cid=m?m[1]:null;
+  if(cid!==st.cid){st.unsub.forEach(f=>f());st.unsub=[];st.graves=[];st.offers=[];st.cid=cid;
+    if(cid){const base='cemeteries/'+cid;
+      st.unsub.push(st.db.collection(base+'/graves').onSnapshot(s=>{st.graves=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{}));
+      st.unsub.push(st.db.collection(base+'/offerings').onSnapshot(s=>{st.offers=s.docs.map(d=>({id:d.id,...d.data()}));render();if(openGrave)showGrave(openGrave)},()=>{}));}}
+  render();window.scrollTo(0,0);
+}
+const yard=()=>st.yards?.find(y=>y.id===st.cid);
+const isMine=y=>y&&y.ownerId===st.uid;
+
+function render(){
+  const app=$('#app');
+  if(st.cid){app.innerHTML=yardView();bindYard();return}
+  app.innerHTML=homeView();
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash='c-'+b.dataset.go);
+  app.querySelectorAll('[data-new]').forEach(b=>b.onclick=newYardForm);
+}
+function banner(){
+  if(st.local)return '<p class="note warn">미리보기 모드예요. 이 기기에만 저장돼요.</p>';
+  if(st.slow&&!st.yards)return '<p class="note warn">아직 묘지에 연결하지 못했어요. 잠시 기다려 주세요.</p>';
+  if(st.yardErr)return `<p class="note warn">${esc(st.yardErr)}</p>`;
+  if(!st.canWrite)return '<p class="note">구경 모드예요. 묘비를 세우려면 묘지 주인에게 편집 권한을 받아 주세요.</p>';
+  return '';
+}
+function homeView(){
+  const ys=st.yards;
+  let body;
+  if(!ys)body='<p class="note">묘지를 불러오는 중이에요.</p>';
+  else if(!ys.length)body=`<div class="empty"><div><h2>첫 회사 묘지를 만들어요</h2><ol><li>회사 이름과 회사에서 쓰는 내 이름을 넣어요.</li><li>떠난 동료가 생기면 묘비를 세워요. 동료도 같이 세울 수 있어요.</li><li>내가 퇴사하면 내 묘비를 마지막으로 세워요. 묘지가 영업 종료돼요.</li></ol>${st.canWrite?'<button class="pri" data-new>회사 묘지 만들기</button>':''}</div><div><div class="stones" style="grid-template-columns:repeat(3,minmax(0,1fr));pointer-events:none">${[['김대리','마케팅','2022.03','2024.07',0],['Leo','백엔드','2023.01','2025.02',2],['박PM','기획','2021.09','2025.11',1]].map(([n,r,a,b,s])=>`<div class="plot"><div class="stone s${s}"><span class="rip">R.I.P</span><span class="nm">${n}</span><span class="rl">${r}</span><span class="pd">${a}~${b}</span></div><div class="mound"></div></div>`).join('')}</div><p class="sample">예시 묘지예요.</p></div></div>`;
+  else body=`<div class="gates">${ys.map(y=>`<button class="gate" data-go="${esc(y.id)}"><svg class="bars" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:9},(_,i)=>`<rect x="${6+i*23}" y="0" width="4" height="70" fill="#8c7fc0"/>`).join('')}</svg><span class="chip ${y.closed?'closed':'open'}">${y.closed?'영업 종료':'재직 중'}</span><h3>${esc(y.company)}</h3><span class="meta">${esc(y.me)}${isMine(y)?' (나)':''} · ${ym(y.joined)} 입사${y.closed?' · '+ym(y.myLeft)+' 퇴사':''}</span></button>`).join('')}${st.canWrite?'<button class="gate new" data-new><span class="plus">+</span><span class="jua" style="font-size:20px;color:var(--ink)">새 회사 묘지</span><span>내가 다닌 회사를 추가해요</span></button>':''}</div>`;
+  return `<div class="scene">${scene()}<div class="wrap head"><h1>퇴사자 묘지</h1><p>떠난 동료를 묘비로 기억해요. 회사마다 묘지 하나, 마지막 묘비는 내 차례예요.</p></div></div><div class="wrap">${banner()}${body}</div>`;
+}
+function yardView(){
+  const y=yard();
+  if(!st.yards)return `<div class="scene">${scene()}<div class="wrap head"><h1>묘지를 여는 중</h1></div></div>`;
+  if(!y)return `<div class="scene">${scene()}<div class="topnav wrap"><button id="back">← 묘지 목록</button></div><div class="wrap head"><h1>이 묘지를 찾을 수 없어요</h1><p>주소를 다시 확인해 주세요.</p></div></div>`;
+  const gs=[...st.graves].sort((a,b)=>String(a.left).localeCompare(String(b.left))||(a.createdAt||0)-(b.createdAt||0));
+  const yr=String(new Date().getFullYear());
+  const tenure=gs.map(g=>months(g.joined,(g.left||'').slice(0,7))).filter(m=>m!=null&&m>=0);
+  const avg=tenure.length?Math.round(tenure.reduce((a,b)=>a+b,0)/tenure.length):null;
+  const myM=months(y.joined,(y.closed?y.myLeft:today()).slice(0,7));
+  const mine=isMine(y),w=st.canWrite&&!y.closed;
+  const stones=gs.map(g=>stoneHTML(g)).join('');
+  const add=w?`<div class="plot"><button class="lot add" id="addG"><span class="plus">+</span><span>묘비 세우기</span></button><div class="mound" style="opacity:.4"></div><div class="offer"></div></div>`:'';
+  const me=y.closed?`<div class="plot mine"><span class="badge">마지막 퇴사자</span><button class="stone s0" data-me><span class="rip">R.I.P</span><span class="nm">${esc(y.me)}</span><span class="rl">나</span><span class="pd">${ym(y.joined)}~${ym(y.myLeft)}</span></button><div class="mound"></div><div class="offer">${offerHTML('me')}</div></div>`
+    :`<div class="plot"><div class="lot"><span class="sign">${esc(y.me)}의 자리<br>재직 중... 아직 살아 있음</span>${mine&&st.canWrite?'<button class="pri" id="quit">나도 퇴사하기</button>':''}</div><div class="mound" style="opacity:.4"></div><div class="offer"></div></div>`;
+  return `<div class="scene">${scene()}<div class="topnav wrap"><button id="back">← 묘지 목록</button>${mine?'<button id="share">공유 문구 복사</button>':''}</div><div class="wrap head"><span class="chip ${y.closed?'closed':'open'}">${y.closed?'영업 종료 · '+ymd(y.myLeft):'재직 중'}</span><h1 style="margin-top:8px">${esc(y.company)} 묘지</h1></div></div>
+  <div class="wrap">${banner()}<div class="stats"><div class="stat"><b>${gs.length}명</b><span>잠든 동료</span></div><div class="stat"><b>${gs.filter(g=>String(g.left).startsWith(yr)).length}명</b><span>올해 퇴사</span></div>${avg!=null?`<div class="stat"><b>${dur(avg)||'1개월 미만'}</b><span>평균 재직 기간</span></div>`:''}${myM!=null&&myM>=0?`<div class="stat"><b>${dur(myM)||'1개월 미만'}</b><span>${esc(y.me)}의 재직 기간</span></div>`:''}</div>
+  <div class="bar"><span class="note">퇴사일 순서로 서 있어요. 묘비를 누르면 비문을 보고 꽃이나 촛불을 놓을 수 있어요.</span></div></div>
+  <div class="wrap"><div class="yard"><div class="stones">${stones}${add}${me}</div>${!gs.length?'<p class="note" style="text-align:center;margin-top:20px">아직 아무도 떠나지 않았어요. 평화로운 묘지예요.</p>':''}</div>
+  <p class="help">동료와 같이 쓰려면 이 페이지 오른쪽 위 공유 메뉴에서 동료를 편집자로 초대해 주세요. 링크는 지금 보고 있는 묘지로 바로 열려요.${mine&&y.closed?' 실수로 영업 종료했다면 <a href="#" id="reopen" style="color:var(--candle)">다시 열기</a>를 눌러요.':''}</p></div>`;
+}
+const offerCount=(gid,k)=>st.offers.filter(o=>o.g===gid&&o.k===k).length;
+const offerHTML=gid=>{const f=offerCount(gid,'f'),c=offerCount(gid,'c');return (f?`<span>${icoF}${f}</span>`:'')+(c?`<span>${icoC}${c}</span>`:'')};
+function stoneHTML(g){
+  const h=hash(g.id),rot=((h%7)-3)*.8,sh=Number.isInteger(g.shape)?g.shape:h%4;
+  return `<div class="plot">${h%5===0?ghost:''}<button class="stone s${sh}" data-g="${esc(g.id)}" style="transform:rotate(${rot}deg)"><span class="rip">R.I.P</span><span class="nm">${esc(g.name)}</span><span class="rl">${esc(g.role)}</span><span class="pd">${g.joined?ym(g.joined)+'~':''}${ym(g.left)}</span></button><div class="mound"></div><div class="offer">${offerHTML(g.id)}</div></div>`;
+}
+function bindYard(){
+  const y=yard();const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
+  on('back',()=>{location.hash=''});
+  on('addG',()=>graveForm());
+  on('quit',quitForm);
+  on('share',()=>copyShare(y));
+  on('reopen',e=>{e.preventDefault();reopen()});
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>showGrave(b.dataset.g));
+  document.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>showGrave('me'));
+}
+
+/* modals */
+let openGrave=null;
+const ov=$('#ov'),card=$('#card');
+function modal(html,bind){card.innerHTML=html;ov.classList.add('on');card.className='card';bind&&bind();const f=card.querySelector('input,button');f&&f.focus()}
+function close(){ov.classList.remove('on');openGrave=null}
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+async function guard(btn,fn){btn.disabled=true;try{await fn()}catch(e){if(e?.code==='confirm'){btn.disabled=false;return}const m=card.querySelector('.err');const msg=e?.code==='quota_exceeded'?'저장 공간이 가득 찼어요.':e?.code==='invalid_argument'?'저장 권한이 없어요. 묘지 주인에게 편집 권한을 받아 주세요.':'저장하지 못했어요. 다시 시도해 주세요.';if(m)m.textContent=msg;else toast(msg);if(e?.code==='invalid_argument'){st.canWrite=false;render()}}btn.disabled=false}
+
+function newYardForm(){
+  modal(`<h2>새 회사 묘지</h2><p class="sub">내가 퇴사하면 아래 이름으로 마지막 묘비가 세워져요.</p>
+  <form id="fm"><div class="f"><label for="yc">회사 이름</label><input id="yc" required maxlength="30" placeholder="예: 우리 회사"></div>
+  <div class="two"><div class="f"><label for="ym">회사에서 쓰는 내 이름</label><input id="ym" required maxlength="16" placeholder="닉네임 또는 이름"></div>
+  <div class="f"><label for="yj">입사 월</label><input id="yj" type="month" required></div></div>
+  <p class="err"></p><div class="row"><button type="button" class="ghost" id="cx">취소</button><button class="pri">묘지 만들기</button></div></form>`,()=>{
+    $('#cx').onclick=close;
+    $('#fm').onsubmit=e=>{e.preventDefault();const b=e.submitter||$('#fm .pri');guard(b,async()=>{const id=rid('c');
+      await st.db.doc('cemeteries/'+id).set({company:$('#yc').value.trim(),me:$('#ym').value.trim(),joined:$('#yj').value,ownerId:st.uid,closed:false,createdAt:Date.now()});close();location.hash='c-'+id})};
+  });
+}
+function graveForm(g){
+  const e=g||{};const sh=Number.isInteger(e.shape)?e.shape:Math.floor(Math.random()*4);
+  modal(`<h2>${g?'묘비 고치기':'묘비 세우기'}</h2><p class="sub">회사에서 부르던 이름으로 적어 주세요.</p>
+  <form id="fm"><div class="two"><div class="f"><label for="gn">이름 또는 닉네임</label><input id="gn" required maxlength="16" value="${esc(e.name)}"></div>
+  <div class="f"><label for="gr">팀 또는 직무</label><input id="gr" maxlength="20" value="${esc(e.role)}" placeholder="예: 백엔드"></div></div>
+  <div class="two"><div class="f"><label for="gj">입사 월 (모르면 비워요)</label><input id="gj" type="month" value="${esc(e.joined)}"></div>
+  <div class="f"><label for="gl">퇴사일</label><input id="gl" type="date" required value="${esc(e.left||today())}"></div></div>
+  <div class="f"><label for="gx">떠난 곳 (선택)</label><input id="gx" maxlength="30" value="${esc(e.next)}" placeholder="예: 판교의 어느 회사"></div>
+  <div class="f"><label for="ge">비문</label><textarea id="ge" maxlength="60">${esc(e.epitaph)}</textarea><button type="button" class="ghost" id="rec" style="justify-self:start;min-height:36px">비문 추천받기</button></div>
+  <div class="f"><label>묘비 모양</label><div class="shapes">${[0,1,2,3].map(i=>`<label><input type="radio" name="sh" value="${i}" ${i===sh?'checked':''} aria-label="모양 ${i+1}"><i class="s${i}"></i></label>`).join('')}</div></div>
+  <p class="err"></p><div class="row">${g?'<button type="button" class="ghost sp" id="del">묘비 치우기</button>':''}<button type="button" class="ghost" id="cx">취소</button><button class="pri">${g?'저장':'묘비 세우기'}</button></div></form>`,()=>{
+    let k=Math.floor(Math.random()*EPI.length);$('#rec').onclick=()=>{$('#ge').value=EPI[k++%EPI.length]};
+    $('#cx').onclick=close;
+    if(g)$('#del').onclick=ev=>guard(ev.target,async()=>{if(ev.target.dataset.sure!=='1'){ev.target.dataset.sure='1';ev.target.textContent='정말 치울까요?';throw{code:'confirm'}}await st.db.doc(`cemeteries/${st.cid}/graves/${g.id}`).delete();close();toast('묘비를 치웠어요')});
+    $('#fm').onsubmit=ev=>{ev.preventDefault();const b=ev.submitter||$('#fm .pri');guard(b,async()=>{
+      const d={name:$('#gn').value.trim(),role:$('#gr').value.trim(),joined:$('#gj').value,left:$('#gl').value,next:$('#gx').value.trim(),epitaph:$('#ge').value.trim(),shape:Number(card.querySelector('[name=sh]:checked')?.value||0)};
+      if(g)await st.db.doc(`cemeteries/${st.cid}/graves/${g.id}`).update(d);
+      else await st.db.doc(`cemeteries/${st.cid}/graves/${rid('g')}`).set({...d,by:st.uid,createdAt:Date.now()});
+      close();toast(g?'고쳤어요':d.name+' 님의 묘비를 세웠어요')})};
+  });
+}
+function showGrave(gid){
+  const y=yard();if(!y)return;openGrave=gid;
+  const g=gid==='me'?{id:'me',name:y.me,role:'나',joined:y.joined,left:y.myLeft,epitaph:y.myEpitaph,shape:0}:st.graves.find(x=>x.id===gid);
+  if(!g){close();return}
+  const m=months(g.joined,(g.left||'').slice(0,7));
+  const myF=st.offers.some(o=>o.g===gid&&o.k==='f'&&o.by===st.uid),myC=st.offers.some(o=>o.g===gid&&o.k==='c'&&o.by===st.uid);
+  const canFix=st.canWrite&&!y.closed&&gid!=='me'&&(g.by===st.uid||isMine(y)||st.canEdit);
+  modal(`<div class="detail"><div class="plot"><div class="stone s${Number.isInteger(g.shape)?g.shape:hash(g.id)%4}"><span class="rip">R.I.P</span><span class="nm">${esc(g.name)}</span><span class="rl">${esc(g.role)}</span><span class="pd">${g.joined?ym(g.joined)+'~':''}${ym(g.left)}</span></div><div class="mound"></div></div>
+  <p class="ep">${g.epitaph?'“'+esc(g.epitaph)+'”':'비문이 아직 없어요'}</p>
+  <dl class="dl"><dt>퇴사일</dt><dd>${ymd(g.left)}</dd>${m!=null&&m>=0?`<dt>재직 기간</dt><dd>${dur(m)||'1개월 미만'}</dd>`:''}${g.next?`<dt>떠난 곳</dt><dd>${esc(g.next)}</dd>`:''}</dl>
+  <div class="gifts"><button id="of" class="${myF?'on':''}" aria-pressed="${myF}">${icoF} 꽃 ${offerCount(gid,'f')}</button><button id="oc" class="${myC?'on':''}" aria-pressed="${myC}">${icoC} 촛불 ${offerCount(gid,'c')}</button></div>
+  <p class="err" style="text-align:center"></p><div class="row">${canFix?'<button class="ghost sp" id="ed">고치기</button>':''}<button class="ghost" id="cx">닫기</button></div></div>`,()=>{
+    $('#cx').onclick=close;if(canFix)$('#ed').onclick=()=>graveForm(g);
+    const tog=(k,on)=>ev=>{if(!st.canWrite){card.querySelector('.err').textContent='구경 모드에서는 놓을 수 없어요.';return}guard(ev.currentTarget,async()=>{const ref=st.db.doc(`cemeteries/${st.cid}/offerings/${(gid+'~'+k+'~'+st.uid).replace(/[^A-Za-z0-9_.~:@+-]/g,'_')}`);on?await ref.delete():await ref.set({g:gid,k,by:st.uid,at:Date.now()})})};
+    $('#of').onclick=tog('f',myF);$('#oc').onclick=tog('c',myC);
+  });
+}
+function quitForm(){
+  const y=yard();
+  modal(`<h2>나도 퇴사하기</h2><p class="sub">${esc(y.me)} 님의 묘비를 세우고 ${esc(y.company)} 묘지를 영업 종료해요.</p>
+  <form id="fm"><div class="f"><label for="ql">퇴사일</label><input id="ql" type="date" required value="${today()}"></div>
+  <div class="f"><label for="qe">내 비문</label><textarea id="qe" maxlength="60" placeholder="예: 다들 고마웠어요. 먼저 갑니다."></textarea></div>
+  <p class="err"></p><div class="row"><button type="button" class="ghost" id="cx">아직 다닐래요</button><button class="pri">퇴사 완료</button></div></form>`,()=>{
+    $('#cx').onclick=close;
+    $('#fm').onsubmit=e=>{e.preventDefault();const b=e.submitter||$('#fm .pri');guard(b,async()=>{await st.db.doc('cemeteries/'+y.id).update({closed:true,myLeft:$('#ql').value,myEpitaph:$('#qe').value.trim(),closedAt:Date.now()});ending()})};
+  });
+}
+function ending(){
+  const y=yard();const n=st.graves.length;const m=months(y.joined,(y.myLeft||today()).slice(0,7));
+  modal(`<div class="end"><svg viewBox="0 0 340 200" aria-hidden="true"><rect width="340" height="200" rx="20" fill="#170f30"/><circle cx="270" cy="50" r="26" fill="#fff4d6"/><path d="M0 170Q170 140 340 165V200H0z" fill="#2c1f55"/><path d="M60 175V70Q170 10 280 70V175" fill="none" stroke="#8c7fc0" stroke-width="6"/>
+  <g class="gate-l" style="animation:shutL 1.4s ease-out both">${Array.from({length:5},(_,i)=>`<rect x="${66+i*20}" y="62" width="5" height="113" fill="#8c7fc0"/>`).join('')}<rect x="66" y="100" width="104" height="5" fill="#8c7fc0"/></g>
+  <g class="gate-r" style="animation:shutR 1.4s ease-out both">${Array.from({length:5},(_,i)=>`<rect x="${170+i*20}" y="62" width="5" height="113" fill="#8c7fc0"/>`).join('')}<rect x="170" y="100" width="104" height="5" fill="#8c7fc0"/></g>
+  ${pumpkin(42,176,.9)}${pumpkin(300,178,.8)}<rect x="132" y="112" width="76" height="26" rx="6" fill="#ff8a3d"/><text x="170" y="130" text-anchor="middle" font-family="Jua" font-size="15" fill="#2a1206">CLOSED</text></svg>
+  <style>@keyframes shutL{from{transform:translateX(-70px)}}@keyframes shutR{from{transform:translateX(70px)}}</style>
+  <h2>${esc(y.company)} 묘지, 영업 종료</h2><p class="sub">${esc(y.me)} 님이 마지막 묘비를 세웠어요.</p>
+  <dl class="dl"><dt>먼저 떠난 동료</dt><dd>${n}명</dd>${m!=null&&m>=0?`<dt>내 재직 기간</dt><dd>${dur(m)||'1개월 미만'}</dd>`:''}<dt>퇴사일</dt><dd>${ymd(y.myLeft)}</dd>${y.myEpitaph?`<dt>내 비문</dt><dd>${esc(y.myEpitaph)}</dd>`:''}</dl>
+  <div class="row" style="justify-content:center"><button class="ghost" id="cp">공유 문구 복사</button><button class="pri" id="cx">묘지 둘러보기</button></div></div>`,()=>{card.classList.add('end');$('#cx').onclick=close;$('#cp').onclick=()=>copyShare(y)});
+}
+async function reopen(){const y=yard();try{await st.db.doc('cemeteries/'+y.id).update({closed:false});toast('묘지를 다시 열었어요')}catch(e){toast('다시 열지 못했어요')}}
+async function copyShare(y){
+  const n=st.graves.length;
+  const t=y.closed?`[${y.company} 묘지] 영업 종료. 동료 ${n}명이 먼저 잠들었고, 마지막으로 ${y.me}도 ${ymd(y.myLeft)}에 떠났어요.`:`[${y.company} 묘지] 동료 ${n}명이 잠들어 있어요. ${y.me}는 아직 재직 중이에요.`;
+  try{await navigator.clipboard.writeText(t);toast('공유 문구를 복사했어요')}catch(e){toast('복사하지 못했어요')}
+}
+boot();
+}
+</script>
+</body>
+</html>
